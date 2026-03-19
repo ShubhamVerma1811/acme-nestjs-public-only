@@ -151,10 +151,7 @@ export class RecordService {
 		return join(relativeOutputDir, "record.pdf").replaceAll("\\", "/");
 	}
 
-	private async analyzedesc(
-		descText: string,
-		model: string,
-	) {
+	private async analyzedesc(descText: string, model: string) {
 		const systemPrompt = DESC_ANALYSIS_SYSTEM_PROMPT;
 
 		try {
@@ -201,15 +198,12 @@ export class RecordService {
 		}
 	}
 
-	// ANALYZED: Lines 219-238 - generate function
-	// - descText: raw job description text from user
-	// - desc_raw: stored in database as raw input
 	async generate(descText: string, model?: string, record?: string) {
 		const modelToUse = model || DEFAULT_MODEL;
 
 		const result = await this.recordRepository.create({
 			model: modelToUse,
-			desc_raw: descText, // ANALYZED: stores raw job description
+			desc_raw: descText,
 		});
 
 		if (!result.success) {
