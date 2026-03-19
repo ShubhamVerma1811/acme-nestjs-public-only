@@ -1,0 +1,24 @@
+{
+	"name": "acme-nestjs-public-only",
+	"version": "1.0.0",
+	"type": "module",
+	"packageManager": "pnpm@9.15.0",
+	"scripts": {
+		"gen": "bun scripts/gen.ts",
+		"gen:dev": "bun --watch scripts/gen.ts",
+		"all": "concurrently \"pnpm --filter api start:dev\" \"pnpm --filter web dev\"",
+		"format": "pnpm --filter api format && pnpm --filter web format",
+		"lint": "pnpm --filter api lint && pnpm --filter web lint"
+	},
+	"dependencies": {
+		"@openrouter/sdk": "^0.8.0",
+		"zod": "^3.22.0"
+	},
+	"devDependencies": {
+		"@types/node": "^20.0.0",
+		"concurrently": "^9.0.0"
+	},
+	"engines": {
+		"node": "22.20.0"
+	}
+}
